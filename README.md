@@ -121,3 +121,9 @@ graph TD
     style E fill:#f7df1e,stroke:#333,stroke-width:2px,color:#000
     style F fill:#6da55f,stroke:#fff,stroke-width:2px,color:#fff
 ```
+
+---
+
+<div align="center">
+  <p>Gostou? Deixa uma estrela no repositório! ⭐️</p>
+</div>
