@@ -42,6 +42,20 @@ O projeto segue uma separação clara entre estrutura visual, estilização espa
 
 ---
 
+## 🧠 Fluxo da Arquitetura
+
+```mermaid
+flowchart LR
+    A[👤 Usuário] -->|Clique D-Pad / Teclado ← →| B[💻 script.js]
+    B -->|fetch ./trainer.json| C[(📄 trainer.json)]
+    C -->|Dados dos 12 treinadores| B
+    B -->|IDs do array time| D[🔴 PokéAPI Sprites]
+    B -->|Nome, região e cargo| E[📱 Visores da TrainerDex]
+    D -->|Grid 3x2 pixelado| E
+```
+
+---
+
 ## 📊 Estrutura de Fluxo do Sistema
 
 Abaixo está o caminho dos dados entre o arquivo JSON e a interface da TrainerDex durante a navegação:
@@ -69,6 +83,25 @@ Abaixo está o caminho dos dados entre o arquivo JSON e a interface da TrainerDe
   - Manipulação do DOM (`getElementById`, `createElement`, `appendChild`).
   - Eventos de mouse (`click`) e teclado (`ArrowLeft`, `ArrowRight`).
 - **PokéAPI & Pokémon Showdown:** Fontes dos sprites oficiais dos Pokémon e treinadores.
+
+---
+
+## 📸 Demonstração das Funcionalidades
+
+### 1. Interface TrainerDex & Perfil do Treinador
+Exibe o sprite do treinador no visor principal da Pokédex junto com nome, região e título (ex: *Cynthia — Sinnoh — Campeã*), utilizando posicionamento responsivo sobre o shell clássico.
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/86ea8b8a-9639-414f-96fb-bc5e6f081291" />
+
+### 2. Renderização Automática da Equipe (Grid 3x2)
+Os 6 Pokémon de cada treinador são carregados dinamicamente a partir dos IDs em `trainer.json`, exibindo os sprites da **PokéAPI** com `image-rendering: pixelated`.
+
+<img width="387" height="157" alt="image" src="https://github.com/user-attachments/assets/d5063cc5-ba7f-4f46-a771-aada72c55df4" />
+
+### 3. Navegação Dupla (D-Pad & Teclado)
+Permite alternar entre os 12 treinadores em loop circular clicando nas setas com animação de pulso (`pulseHint`) ou usando as teclas `←` e `→`.
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/c319a471-acc3-4f29-b91c-af2aad0ed01a" />
 
 ---
 
@@ -104,22 +137,16 @@ Abaixo está o caminho dos dados entre o arquivo JSON e a interface da TrainerDe
 
 ## 📁 Estrutura de Arquivos
 
-```mermaid
-graph TD
-    A[trainer-wiki] --> B[img/]
-    A --> C[index.html]
-    A --> D[style.css]
-    A --> E[script.js]
-    A --> F[trainer.json]
-
-    B --> B1[cynthia.png]
-    B --> B2[trainerdex.png]
-
-    style B fill:#2088ff,stroke:#fff,stroke-width:2px,color:#fff
-    style C fill:#e34f26,stroke:#fff,stroke-width:2px,color:#fff
-    style D fill:#1572b6,stroke:#fff,stroke-width:2px,color:#fff
-    style E fill:#f7df1e,stroke:#333,stroke-width:2px,color:#000
-    style F fill:#6da55f,stroke:#fff,stroke-width:2px,color:#fff
+```text
+trainer-wiki/
+├── img/
+│   ├── cynthia.png     # Sprite local de treinador
+│   └── trainerdex.png  # Shell visual da Pokédex
+├── index.html          # Estrutura dos visores, sprites e botões do D-Pad
+├── style.css           # Posicionamento absoluto, CSS Grid 3x2 e animações
+├── script.js           # Consumo de trainer.json, navegação e renderização no DOM
+├── trainer.json        # Base de dados dos 12 treinadores e IDs da PokéAPI
+└── README.md
 ```
 
 ---
