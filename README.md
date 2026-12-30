@@ -22,6 +22,15 @@ Na **v1.0.0**, a aplicação reúne um catálogo de **12 treinadores clássicos 
 
 ---
 
+## 🌎 Teste meu projeto no seu navegador!
+
+- **Trainer-Wiki:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://alicesilva2012.github.io/trainer-wiki/)
+
+> [!TIP]
+> Quer rodar na sua máquina? Veja o passo a passo na seção [Como Executar o Projeto Localmente](#-como-executar-o-projeto-localmente) abaixo.
+
+---
+
 ## ⚙️ Funcionalidades
 
 - **Interface Estilo Pokédex (TrainerDex):** Layout construído sobre o shell clássico da Pokédex com coordenadas relativas (`%`) e unidades responsivas (`vh` / `vw`).
@@ -102,13 +111,6 @@ Os 6 Pokémon de cada treinador são carregados dinamicamente a partir dos IDs e
 Permite alternar entre os 12 treinadores em loop circular clicando nas setas com animação de pulso (`pulseHint`) ou usando as teclas `←` e `→`.
 
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/c319a471-acc3-4f29-b91c-af2aad0ed01a" />
-
----
-
-## 🌎 Teste meu projeto no seu navegador!
-
-- **Trainer-Wiki:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://alicesilva2012.github.io/trainer-wiki/)
-
 ---
 
 ## 🚀 Como Executar o Projeto Localmente
